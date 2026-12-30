@@ -14,7 +14,7 @@ Material educativo, no es recomendación de inversión. Datos: Wikipedia (lista 
 | `sector_movers.py` | Descarga la lista y los precios, y calcula los retornos por período |
 | `sector_movers_template.html` | Diseño de la página |
 | `build_site.py` | Arma la carpeta `docs/`: el último reporte, una copia por día, el archivo y los gráficos |
-| `.github/workflows/daily.yml` | La tarea programada: lunes a viernes a las 21:30 UTC (16:30 en Nueva York en invierno, 17:30 en verano) |
+| `.github/workflows/daily.yml` | La tarea programada: tres intentos después de cada cierre (21:37, 03:17 y 08:43 UTC) |
 
 ## Configuración inicial (una sola vez)
 
@@ -24,7 +24,8 @@ Material educativo, no es recomendación de inversión. Datos: Wikipedia (lista 
 
 ## Notas
 
-- **Horario:** GitHub solo acepta horas en UTC y puede retrasar las tareas programadas entre 5 y 30 minutos cuando está muy ocupado.
+- **Horario:** GitHub solo acepta horas en UTC y puede retrasar las tareas programadas; en diciembre de 2026 empezaban entre 4 y 6 horas tarde. Por eso hay tres intentos: el reporte debería estar listo antes de la siguiente apertura.
+- **Días faltantes:** cada corrida revisa los últimos 10 días de mercado y publica los que no tengan reporte. Un día en curso o con datos incompletos se deja para el siguiente intento.
 - **Feriados:** si el mercado no abrió, el reporte del último día hábil queda igual y no se crea nada nuevo.
 - **60 días sin actividad:** GitHub desactiva las tareas programadas de un repositorio sin actividad. Los commits diarios del propio reporte deberían contar como actividad. Si te llega un correo de GitHub avisando que se desactivó, entra a Actions y vuelve a activarla.
 - **Ejecutarlo en tu PC:** `py build_site.py` (requiere `pip install -r requirements.txt`).

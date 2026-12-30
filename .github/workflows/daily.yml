@@ -2,8 +2,11 @@ name: Daily S&P 500 sector report
 
 on:
   schedule:
-    # Mon-Fri 21:30 UTC = 16:30 New York in winter (17:30 in summer): after the 16:00 close
-    - cron: "30 21 * * 1-5"
+    # GitHub starts scheduled runs hours late and Yahoo can deliver the day late, so there are
+    # several tries after each close. Each one publishes only the days still missing.
+    - cron: "37 21 * * 1-5"   # 16:37 New York in winter (17:37 in summer), after the 16:00 close
+    - cron: "17 3 * * 2-6"    # same night
+    - cron: "43 8 * * 2-6"    # before the next open
   workflow_dispatch:        # "Run workflow" button for a manual run
 
 permissions:
